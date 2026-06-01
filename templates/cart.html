@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}cart{% endblock %}
+{% block content %}
+<h1>your cart</h1>
+{% if items %}
+<table>
+  <tr><th></th><th>item</th><th>qty</th><th>price</th><th>total</th><th></th></tr>
+  {% for it in items %}
+  <tr>
+    <td class="emoji-sm">{{ it.emoji }}</td>
+    <td>{{ it.name }}</td>
+    <td>{{ it.qty }}</td>
+    <td>${{ "%.2f"|format(it.price) }}</td>
+    <td>${{ "%.2f"|format(it.line) }}</td>
+    <td><a href="{{ url_for('remove', pid=it.id) }}" class="remove">✕</a></td>
+  </tr>
+  {% endfor %}
+</table>
+
+<div class="checkout-row">
+  <div class="total">total: ${{ "%.2f"|format(total) }}</div>
+  <form method="post" action="{{ url_for('checkout') }}">
+    <button class="btn">checkout</button>
+  </form>
+</div>
+{% else %}
+<p class="muted">cart is empty. <a href="{{ url_for('shop') }}">go shopping</a></p>
+{% endif %}
+{% endblock %}

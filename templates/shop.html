@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>products</h1>
+<div class="grid">
+  {% for p in products %}
+  <div class="product">
+    <div class="emoji">{{ p.emoji }}</div>
+    <div class="name">{{ p.name }}</div>
+    <div class="price">${{ "%.2f"|format(p.price) }}</div>
+    <a href="{{ url_for('add', pid=p.id) }}" class="btn">add to cart</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
